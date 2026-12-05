@@ -47,10 +47,10 @@ Todas as opções abaixo ficam disponíveis no painel de propriedades do Wallpap
 
 | Categoria  | Propriedades |
 |---|---|
-| Localização | Latitude, Longitude, Raio (km), Fonte de dados |
+| Localização | Latitude, Longitude (aceita "41.59, -93.62" colado num campo só, N/S/E/W, graus°min', sinal − unicode), Raio (km), Fonte de dados |
 | HUD | Mostrar HUD, Mostrar relógio, Usar hora do PC, Relógio 24h, Offset UTC |
 | Filtros | Altitude mín/máx, Velocidade mín/máx, Tipo de voo (doméstico/internacional) |
-| Exibição | Velocidade do radar (RPM), Modo de revelação dos contatos, Persistência do blip, Modo de rótulos, Vetores, Anéis, Mapa, Rótulos de cidade, Travar mapa |
+| Exibição | Velocidade do radar (RPM), Modo de revelação dos contatos, Persistência do blip, Modo de rótulos, Vetores, Anéis, Mapa, Rótulos de cidade, Travar mapa, Estilo do mapa (Dark Gray / Midnight / CRT Green), Brilho do mapa, Scanlines CRT |
 | Layout | Auto zoom, Offset de zoom, Escala da UI, Margem inferior (barra de tarefas), Mostrar botões |
 
 ## Rodando localmente

@@ -9,8 +9,39 @@
 </head>
 <body>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Both filters take the tiles' luminance and bend it with a gamma curve,
+         so land/water sink toward black while borders and labels stay lit. -->
+    <filter id="map-midnight" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0.2126 0.7152 0.0722 0 0
+        0.2126 0.7152 0.0722 0 0
+        0.2126 0.7152 0.0722 0 0
+        0      0      0      1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude="1.05" exponent="1.8" offset="-0.02"/>
+        <feFuncG type="gamma" amplitude="1.08" exponent="1.8" offset="-0.02"/>
+        <feFuncB type="gamma" amplitude="1.2" exponent="1.75" offset="-0.01"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- P1 phosphor green. -->
+    <filter id="map-crt" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0.2126 0.7152 0.0722 0 0
+        0.2126 0.7152 0.0722 0 0
+        0.2126 0.7152 0.0722 0 0
+        0      0      0      1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude="0.45" exponent="2.2" offset="0"/>
+        <feFuncG type="gamma" amplitude="1.35" exponent="1.6" offset="-0.01"/>
+        <feFuncB type="gamma" amplitude="0.6" exponent="2.0" offset="0"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
   <div id="map"></div>
   <canvas id="overlay"></canvas>
+  <div id="crt"></div>
 
   <div id="hud-info" class="panel">
     <div class="panel-title"><span class="bolt">&#9889;</span> RADAR: <span id="radar-status">LIVE</span></div>
@@ -21,6 +52,7 @@
     <div class="hud-row"><span>DOMESTIC:</span><span id="hud-domestic">0</span></div>
     <div class="hud-row"><span>INTL:</span><span id="hud-intl">0</span></div>
     <div class="hud-row"><span>FILTERED:</span><span id="hud-filtered">0</span></div>
+    <div class="hud-row"><span>HOME:</span><span id="hud-home">--</span></div>
     <div class="hud-row"><span>RANGE:</span><span id="hud-range">400<i>km</i></span></div>
     <div class="hud-row"><span>LATENCY:</span><span id="hud-latency">--<i>ms</i></span></div>
     <div class="panel-footer">Data: <span id="hud-source">ADSB.one</span></div>

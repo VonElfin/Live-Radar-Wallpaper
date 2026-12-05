@@ -255,9 +255,31 @@
 
   function commitLocation() {
     locationTimer = null;
-    if (!manualView) applyHomeView();
+    // A new home always wins over a dragged view or a followed target.
+    manualView = false;
+    followMode = false;
+    syncFollowButton();
+    applyHomeView();
     updateStaticHud();
     scheduleFetchLoop();
+    toast('HOME ' + formatHome());
+  }
+
+  function formatHome() {
+    var lat = CONFIG.latitude, lon = CONFIG.longitude;
+    return Math.abs(lat).toFixed(2) + (lat < 0 ? 'S' : 'N') + ' ' +
+      Math.abs(lon).toFixed(2) + (lon < 0 ? 'W' : 'E');
+  }
+
+  var MAP_THEMES = ['theme-dark', 'theme-midnight', 'theme-crt'];
+  var THEME_CRT = 2;
+
+  function applyMapTheme() {
+    var body = document.body;
+    var t = MAP_THEMES[CONFIG.maptheme] ? CONFIG.maptheme : 0;
+    MAP_THEMES.forEach(function (c, i) { body.classList.toggle(c, i === t); });
+    body.classList.toggle('scanlines', t === THEME_CRT && CONFIG.crtscanlines);
+    body.style.setProperty('--mapb', String(clamp(CONFIG.mapbrightness, 10, 200) / 100));
   }
 
   function draw(ts) {
@@ -999,6 +1021,7 @@
     $('hud-range').innerHTML = (r > DATA_MAX_KM + 20)
       ? r + '<i>km·tiled</i>'
       : r + '<i>km</i>';
+    $('hud-home').textContent = formatHome();
   }
 
   function syncVisibility() {
@@ -1025,6 +1048,10 @@
       scheduleFetchLoop();
     });
 
+    ['maptheme', 'mapbrightness', 'crtscanlines'].forEach(function (k) {
+      onConfigChange(k, applyMapTheme);
+    });
+    onConfigChange('__warn', toast);
     onConfigChange('maplabels', setTileLayer);
     onConfigChange('lockmap', applyMapLock);
     onConfigChange('zoomoffset', function () { manualView = false; applyHomeView(); });
@@ -1036,6 +1063,7 @@
   function start() {
     recomputeScale();
     applyBottomMargin();
+    applyMapTheme();
     initMap();
     applyMapLock();
     wireButtons();

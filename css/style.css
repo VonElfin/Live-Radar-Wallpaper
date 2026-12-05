@@ -33,11 +33,35 @@ html, body {
   width: 100%;
   height: 100%;
   background: #05070a;
-  filter: brightness(0.75) saturate(1.1);
+  filter: brightness(calc(0.75 * var(--mapb, 1))) saturate(1.1);
 }
 #map.hidden { display: none; }
 
 #map .leaflet-tile-pane { filter: grayscale(0.15) contrast(1.05); }
+
+/* Midnight: near-black water, dim land, labels still readable. */
+.theme-midnight #map { background: #000; filter: brightness(var(--mapb, 1)); }
+.theme-midnight #map .leaflet-tile-pane { filter: url(#map-midnight); }
+
+/* CRT: monochrome phosphor green, like an 80s terminal. */
+.theme-crt #map { background: #000300; filter: brightness(var(--mapb, 1)); }
+.theme-crt #map .leaflet-tile-pane { filter: url(#map-crt); }
+.theme-crt .leaflet-control-attribution { color: #1f6b3a !important; }
+
+#crt {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 450;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.6) 100%),
+    repeating-linear-gradient(to bottom,
+      rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.28) 2px, rgba(0, 0, 0, 0.28) 3px);
+  box-shadow: inset 0 0 120px rgba(40, 255, 120, 0.06);
+}
+.scanlines #crt { display: block; }
 
 .leaflet-control-attribution {
   background: rgba(0, 0, 0, 0.5) !important;

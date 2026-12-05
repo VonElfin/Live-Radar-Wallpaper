@@ -9,6 +9,11 @@
     "Technology"
   ],
   "visibility": "public",
+  "ratingsex": "none",
+  "ratingviolence": "none",
+  "version": 5,
+  "workshopid": "3794758551",
+  "workshopurl": "steam://url/CommunityFilePage/3794758551",
   "general": {
     "properties": {
       "headerlocation": {
@@ -17,7 +22,7 @@
       },
       "latitude": {
         "order": 101,
-        "text": "Latitude",
+        "text": "Latitude (or paste \"lat, lon\")",
         "type": "textinput",
         "value": "-22.908"
       },
@@ -186,6 +191,31 @@
       "showmap": {
         "order": 407,
         "text": "Show Map",
+        "type": "bool",
+        "value": true
+      },
+      "maptheme": {
+        "order": 410,
+        "text": "Map Style",
+        "type": "combo",
+        "value": 0,
+        "options": [
+          { "label": "Dark Gray", "value": 0 },
+          { "label": "Midnight (darker)", "value": 1 },
+          { "label": "CRT Green (80s terminal)", "value": 2 }
+        ]
+      },
+      "mapbrightness": {
+        "order": 411,
+        "text": "Map Brightness (%)",
+        "type": "slider",
+        "value": 100,
+        "min": 10,
+        "max": 200
+      },
+      "crtscanlines": {
+        "order": 412,
+        "text": "CRT Scanlines (CRT style)",
         "type": "bool",
         "value": true
       },
